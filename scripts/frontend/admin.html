@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07110f" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Private Message Dashboard - Abdu Salim MR Push</title>
+    <meta name="description" content="Private message dashboard." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="terminal-shell admin-shell" aria-label="Private message dashboard">
+      <header class="window-bar">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="window-title">abdu@portfolio: private inbox</div>
+        <a class="secondary-action admin-home-link" href="/">Back to portfolio</a>
+      </header>
+
+      <section class="terminal admin-page">
+        <header class="admin-page-heading">
+          <p class="eyebrow"><span class="status-dot"></span> Private dashboard</p>
+          <h1>Message inbox</h1>
+          <p>Sign in to review and manage saved contact messages.</p>
+        </header>
+
+        <div class="admin-panel">
+          <form id="adminLoginForm">
+            <h2>Admin sign in</h2>
+            <label class="form-field" for="adminPassword">Admin password
+              <span class="password-input-wrap">
+                <input id="adminPassword" name="password" type="password" autocomplete="current-password" minlength="12" required />
+                <button class="password-toggle" id="passwordToggle" type="button" aria-label="Show admin password" aria-controls="adminPassword" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <g class="eye-visible"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></g>
+                    <g class="eye-hidden"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path d="m3 3 18 18"></path></g>
+                  </svg>
+                </button>
+              </span>
+            </label>
+            <button class="primary-action" type="submit">Sign in</button>
+          </form>
+
+          <section id="adminInbox" hidden>
+            <div class="inbox-heading">
+              <div>
+                <h2>Message dashboard</h2>
+                <p class="inbox-count" id="inboxCount">Saved messages</p>
+              </div>
+              <button class="secondary-action" id="adminLogout" type="button">Sign out</button>
+            </div>
+            <div class="inbox-toolbar">
+              <label class="form-field" for="messageSearch">Search messages
+                <input id="messageSearch" type="search" maxlength="100" placeholder="Name, email, subject, or message..." />
+              </label>
+              <label class="form-field" for="messageFilter">Filter
+                <select id="messageFilter">
+                  <option value="all">All messages</option>
+                  <option value="unread">Unread</option>
+                  <option value="read">Read</option>
+                </select>
+              </label>
+            </div>
+            <p class="inbox-summary" id="inboxSummary" role="status" aria-live="polite"></p>
+            <div class="message-list" id="messageList"></div>
+            <div class="inbox-pagination">
+              <button class="secondary-action" id="previousPage" type="button" disabled>Previous</button>
+              <span id="pageSummary">Page 1 of 1</span>
+              <button class="secondary-action" id="nextPage" type="button" disabled>Next</button>
+            </div>
+          </section>
+          <p class="form-status" id="adminStatus" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>
