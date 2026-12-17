@@ -11,7 +11,8 @@
     "build": "node build.js",
     "test": "node --test",
     "hash:admin-password": "node scripts/hash-admin-password.js",
-    "generate:qr": "node generate-qr.js"
+    "generate:qr": "node generate-qr.js",
+    "start": "node backend/server.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
