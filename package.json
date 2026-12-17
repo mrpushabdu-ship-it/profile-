@@ -1,0 +1,25 @@
+{
+  "name": "abdu-salim-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "npm run build",
+    "dev": "node scripts/dev.js",
+    "dev:backend": "node backend/server.js",
+    "predev:frontend": "npm run build",
+    "dev:frontend": "node frontend/server.js",
+    "build": "node build.js",
+    "test": "node --test",
+    "hash:admin-password": "node scripts/hash-admin-password.js",
+    "generate:qr": "node generate-qr.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongoose": "^8.24.15",
+    "nodemailer": "^10.6.7"
+  }
+}
