@@ -6,7 +6,7 @@ const functionHandlers = new Map([
   ["/.netlify/functions/admin-auth", require("./netlify/functions/admin-auth").handler],
   ["/.netlify/functions/messages", require("./netlify/functions/messages").handler]
 ]);
-const port = Number(process.env.BACKEND_PORT || 3001);
+const port = Number(process.env.PORT || process.env.BACKEND_PORT || 3001);
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("BACKEND_PORT must be an integer between 1 and 65535.");
@@ -19,6 +19,12 @@ const server = http.createServer((request, response) => {
   } catch {
     response.writeHead(400);
     response.end("Bad Request");
+    return;
+  }
+
+  if (pathname === "/healthz") {
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify({ status: "ok" }));
     return;
   }
 
@@ -81,6 +87,6 @@ async function readRequestBody(request) {
   return Buffer.concat(chunks).toString("utf8");
 }
 
-server.listen(port, "127.0.0.1", () => {
+server.listen(port, "0.0.0.0", () => {
   console.log(`Portfolio API ready at http://127.0.0.1:${port}`);
 });
