@@ -354,9 +354,11 @@ test("admin inbox searches, marks read and deletes saved messages", async () => 
 test("admin login issues and clears an HttpOnly session using a password hash", async () => {
   const originalHash = process.env.ADMIN_PASSWORD_HASH;
   const originalSecret = process.env.SESSION_SECRET;
+  const originalFrontendOrigin = process.env.FRONTEND_ORIGIN;
   const password = "test-only-admin-password";
   process.env.ADMIN_PASSWORD_HASH = await hashPassword(password);
   process.env.SESSION_SECRET = "test-only-session-secret-that-is-long-enough";
+  delete process.env.FRONTEND_ORIGIN;
 
   try {
     const login = await adminAuth.handler(request("POST", JSON.stringify({ password })));
@@ -370,10 +372,19 @@ test("admin login issues and clears an HttpOnly session using a password hash", 
 
     const logout = await adminAuth.handler(request("DELETE", "", { cookie }));
     assert.match(logout.headers["Set-Cookie"], /Max-Age=0/);
+
+    process.env.FRONTEND_ORIGIN = "https://portfolio.example";
+    const crossOriginLogin = await adminAuth.handler(request("POST", JSON.stringify({ password }), {
+      "x-forwarded-proto": "https"
+    }));
+    assert.match(crossOriginLogin.headers["Set-Cookie"], /SameSite=None/);
+    assert.match(crossOriginLogin.headers["Set-Cookie"], /Secure/);
   } finally {
     if (originalHash === undefined) delete process.env.ADMIN_PASSWORD_HASH;
     else process.env.ADMIN_PASSWORD_HASH = originalHash;
     if (originalSecret === undefined) delete process.env.SESSION_SECRET;
     else process.env.SESSION_SECRET = originalSecret;
+    if (originalFrontendOrigin === undefined) delete process.env.FRONTEND_ORIGIN;
+    else process.env.FRONTEND_ORIGIN = originalFrontendOrigin;
   }
 });

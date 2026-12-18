@@ -1,10 +1,13 @@
-const API_BASE_URL = "/.netlify/functions";
+const API_ORIGIN = process.env.API_ORIGIN || "";
+const API_BASE_URL = API_ORIGIN
+  ? `${API_ORIGIN.replace(/\/$/, "")}/.netlify/functions`
+  : "/.netlify/functions";
 
 export async function requestPortfolioApi(endpoint, options = {}) {
   let response;
   try {
     response = await fetch(`${API_BASE_URL}/${endpoint}`, {
-      credentials: "same-origin",
+      credentials: "include",
       ...options,
       headers: {
         "Content-Type": "application/json",

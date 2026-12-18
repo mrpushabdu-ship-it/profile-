@@ -136,11 +136,13 @@ function isAdminSessionValid(event) {
 
 function sessionCookie(event, value, maxAge) {
   const headers = event.headers || {};
-  const isHttps = process.env.CONTEXT === "production"
+  const isHttps = Boolean(process.env.FRONTEND_ORIGIN)
+    || process.env.CONTEXT === "production"
     || (process.env.URL || "").startsWith("https://")
     || (headers["x-forwarded-proto"] || "").split(",")[0] === "https";
   const secure = isHttps ? "; Secure" : "";
-  return `${SESSION_COOKIE}=${value}; Path=/.netlify/functions/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure}`;
+  const sameSite = process.env.FRONTEND_ORIGIN ? "None" : "Strict";
+  return `${SESSION_COOKIE}=${value}; Path=/.netlify/functions/; HttpOnly; SameSite=${sameSite}; Max-Age=${maxAge}${secure}`;
 }
 
 async function passwordMatches(password) {

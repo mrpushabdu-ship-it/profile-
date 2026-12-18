@@ -7,12 +7,37 @@ const functionHandlers = new Map([
   ["/.netlify/functions/messages", require("./netlify/functions/messages").handler]
 ]);
 const port = Number(process.env.PORT || process.env.BACKEND_PORT || 3001);
+const frontendOrigin = process.env.FRONTEND_ORIGIN
+  ? new URL(process.env.FRONTEND_ORIGIN).origin
+  : "";
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("BACKEND_PORT must be an integer between 1 and 65535.");
 }
 
 const server = http.createServer((request, response) => {
+  const isAllowedOrigin = Boolean(frontendOrigin) && request.headers.origin === frontendOrigin;
+  if (isAllowedOrigin) {
+    response.setHeader("Access-Control-Allow-Origin", frontendOrigin);
+    response.setHeader("Access-Control-Allow-Credentials", "true");
+    response.setHeader("Vary", "Origin");
+  }
+
+  if (request.method === "OPTIONS") {
+    if (!isAllowedOrigin) {
+      response.writeHead(403);
+      response.end();
+      return;
+    }
+
+    response.writeHead(204, {
+      "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    });
+    response.end();
+    return;
+  }
+
   let pathname;
   try {
     pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
@@ -22,9 +47,9 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  if (pathname === "/healthz") {
+  if (pathname === "/" || pathname === "/healthz") {
     response.writeHead(200, { "Content-Type": "application/json" });
-    response.end(JSON.stringify({ status: "ok" }));
+    response.end(JSON.stringify({ status: "ok", message: "Portfolio API is running." }));
     return;
   }
 
